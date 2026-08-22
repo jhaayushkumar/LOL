@@ -1,0 +1,26 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Bid {
+  id        String   @id @default(cuid())
+  name      String
+  twitter   String?  // X handle
+  url       String
+  message   String
+  amount    Float    // The flex amount in USD
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  status    String   @default("pending") // pending, paid, failed
+  stripeId  String?  @unique // To map with Stripe payment intent
+}
